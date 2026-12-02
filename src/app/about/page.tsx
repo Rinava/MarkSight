@@ -9,6 +9,9 @@ import { Contributors, FooterContributors } from "@/components/contributors";
 const SITE_URL = "https://marksight.laramateo.com";
 const GITHUB_URL = "https://github.com/Rinava/MarkSight";
 const PORTFOLIO_URL = "https://laramateo.com";
+const MCP_URL = `${SITE_URL}/api/mcp`;
+const MCP_REGISTRY_NAME = "io.github.Rinava/marksight";
+const GLAMA_CONNECTOR_URL = `https://glama.ai/mcp/connectors/${MCP_REGISTRY_NAME}`;
 
 export const metadata: Metadata = {
   title: "About",
@@ -110,6 +113,8 @@ const ICON_BTN =
   "flex h-9 w-9 items-center justify-center rounded-[9px] border border-ms-border-2 bg-ms-surface text-ms-label transition-colors hover:border-ms-border-hover hover:bg-ms-hover hover:text-ms-primary-ink";
 const LINK =
   "font-medium text-ms-primary-ink underline decoration-ms-primary-ink/40 underline-offset-4 transition-colors hover:decoration-ms-primary-ink";
+const CODE =
+  "rounded-[5px] border border-ms-border-2 bg-ms-tint px-1.5 py-0.5 font-mono text-[13px] break-all text-ms-ink-3";
 
 function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
@@ -185,6 +190,29 @@ export default function AboutPage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </header>
+
+          <section className="space-y-3">
+            <h2 className="text-ms-primary-strong text-[1.5rem] font-semibold">
+              Use it from Claude
+            </h2>
+            <p className="text-ms-ink-body text-[15px] leading-[1.7]">
+              MarkSight is also a remote{" "}
+              <ExternalLink href="https://modelcontextprotocol.io">MCP</ExternalLink> server. Claude
+              and other MCP clients can call it to package a document as an Agent Skill, validate
+              SKILL.md frontmatter, render Markdown to HTML, and read a document&apos;s outline and
+              metrics. Point your client at <code className={CODE}>{MCP_URL}</code>. There is no
+              account or API key.
+            </p>
+            <p className="text-ms-ink-body text-[15px] leading-[1.7]">
+              Unlike the editor, these tools run on MarkSight&apos;s server. The text you send is
+              processed there and returned. It is not stored.
+            </p>
+            <p className="text-ms-ink-body text-[15px] leading-[1.7]">
+              The connector is listed on{" "}
+              <ExternalLink href={GLAMA_CONNECTOR_URL}>Glama</ExternalLink> and in the official MCP
+              Registry as <code className={CODE}>{MCP_REGISTRY_NAME}</code>.
+            </p>
+          </section>
 
           <section className="space-y-3">
             <h2 className="text-ms-primary-strong text-[1.5rem] font-semibold">A place to talk</h2>

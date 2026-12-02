@@ -27,6 +27,8 @@ Everything before this file existed was reconstructed from git history.
 - `npm run typecheck`, and a jsdom test project so hooks and components can be
   tested (`*.test.tsx`)
 - README: keyboard-shortcuts table and editor screenshots
+- About page: a section on the MCP server, with the endpoint, a note that its
+  tools run on the server, and a link to the connector's Glama listing
 
 ### Changed
 
